@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pixel-perfect was not enough · Written Companion · Xiaoxiao Zhouyi</title>
+    <meta name="description" content="Full written technical companion to the FusionEC-26 invited talk (NeurIPS 2026): score-aware flux-map regression on DIII-D (2nd in Challenge 1, 0.997253), physics-based zero-shot MAST reconstruction, and how one student worked with AI agents." />
+    <link rel="canonical" href="https://fusion.zhouyixiaoxiao.com/read/" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="author" href="https://zhouyixiaoxiao.com" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Pixel-perfect was not enough — Written Companion" />
+    <meta property="og:description" content="Score-aware tokamak flux-map regression on DIII-D, physics-based zero-shot MAST reconstruction, and human-governed multi-agent workflows." />
+    <meta property="og:url" content="https://fusion.zhouyixiaoxiao.com/read/" />
+    <meta property="og:image" content="https://fusion.zhouyixiaoxiao.com/og.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Pixel-perfect was not enough: Score-aware flux-map regression, and what one student built with AI agents","url":"https://fusion.zhouyixiaoxiao.com/read/","datePublished":"2026-12-12","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://zhouyixiaoxiao.com/#me","name":"Xiaoxiao Zhouyi","url":"https://zhouyixiaoxiao.com","affiliation":{"@type":"CollegeOrUniversity","name":"University of Bristol"},"sameAs":["https://www.linkedin.com/in/zhouyixiaoxiao/","https://github.com/zhouyi-xiaoxiao"]},"isPartOf":{"@type":"WebSite","name":"Xiaoxiao Zhouyi","url":"https://zhouyixiaoxiao.com"},"codeRepository":"https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026"}</script>
+    <style>
+      :root {
+        --bg: #06070c;
+        --bg2: #0e111b;
+        --ink: #f3f1ea;
+        --ink2: #c9c6bd;
+        --ink3: #8f8c84;
+        --line: rgba(255, 255, 255, 0.14);
+        --flux: #83e0f5;
+        --plasma: #ee71c0;
+        --coil: #f3b973;
+        --good: #a3f6ae;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #fbfaf6;
+          --bg2: #f1efe8;
+          --ink: #0b0c12;
+          --ink2: #2f2e2a;
+          --ink3: #5d5b54;
+          --line: rgba(0, 0, 0, 0.14);
+          --flux: #00668f;
+          --plasma: #b0136f;
+          --coil: #7a5a00;
+          --good: #167032;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 17.5px/1.72 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--flux); text-underline-offset: 3px; }
+      header.nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 18px;
+        font-size: 14px;
+      }
+      .nav-brand { font-weight: 600; color: var(--ink); text-decoration: none; }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 14px; }
+      .nav-links a { text-decoration: none; color: var(--ink2); }
+      .nav-links a:hover { color: var(--flux); }
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 44px 20px 88px;
+      }
+      .kicker {
+        font: 600 12.5px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink3);
+        margin: 0 0 12px;
+      }
+      h1 {
+        font: 400 clamp(32px, 5vw, 48px)/1.1 Georgia, "Iowan Old Style", serif;
+        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+      }
+      h1 em { font-style: italic; color: var(--plasma); }
+      .lead { font-size: 19px; color: var(--ink2); margin: 0 0 22px; }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        font-size: 14.5px;
+        color: var(--ink2);
+        margin-bottom: 30px;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 36px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 9px 15px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg2);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+      .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .btn:hover { border-color: var(--flux); }
+      h2 {
+        font: 500 26px/1.25 Georgia, "Iowan Old Style", serif;
+        margin: 44px 0 14px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      h3 { font-size: 18px; margin: 24px 0 8px; color: var(--ink); }
+      p { margin: 0 0 16px; color: var(--ink2); }
+      p strong { color: var(--ink); }
+      .callout {
+        margin: 22px 0;
+        padding: 16px 18px;
+        border-left: 3px solid var(--flux);
+        background: var(--bg2);
+        border-radius: 0 10px 10px 0;
+      }
+      .callout.warn { border-left-color: var(--plasma); }
+      .callout p:last-child { margin-bottom: 0; }
+      .demo-link {
+        display: inline-block;
+        font: 500 13.5px/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+        margin-top: 2px;
+        text-decoration: none;
+        color: var(--coil);
+      }
+      .demo-link:hover { text-decoration: underline; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0 24px;
+        font-size: 15px;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      th { color: var(--ink3); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+      td.num { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; color: var(--ink); }
+      ul, ol { margin: 0 0 18px; padding-left: 22px; color: var(--ink2); }
+      li { margin-bottom: 8px; }
+      code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; color: var(--ink); }
+      footer {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        font-size: 14.5px;
+        color: var(--ink3);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="nav-brand" href="../">← Interactive Talk Deck</a>
+        <nav class="nav-links" aria-label="Site links">
+          <a href="https://zhouyixiaoxiao.com" rel="me">zhouyixiaoxiao.com</a>
+          <a href="https://www.linkedin.com/in/zhouyixiaoxiao/" rel="me">LinkedIn</a>
+          <a href="https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026">MIT Code</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <p class="kicker">FusionEC-26 · NeurIPS 2026 Competition Workshop · Atlanta · 12 December 2026</p>
+      <h1>Pixel-perfect was <em>not enough</em></h1>
+      <p class="lead">Score-aware tokamak flux-map regression on DIII-D, physics-based zero-shot reconstruction on MAST, and how one PhD student governed a multi-agent research workflow.</p>
+
+      <div class="meta">
+        <span><strong>Author:</strong> <a href="https://zhouyixiaoxiao.com" rel="author">Xiaoxiao Zhouyi</a> (University of Bristol)</span>
+        <span><strong>Result:</strong> 2nd in Challenge 1 (blind Final <code>S = 0.997253</code>, 77 millionths behind 1st) · 13th in Challenge 2 (zero-shot MAST, <code>G = 0.763</code>)</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn primary" href="../?view=deck#/1.1">Open interactive slide deck</a>
+        <a class="btn" href="../?view=deck#/A.1">Jump to real OOF prediction (A.1)</a>
+        <a class="btn" href="https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026">Code (MIT licence)</a>
+        <a class="btn" href="https://zhouyixiaoxiao.com" rel="me">Personal site</a>
+        <a class="btn" href="https://www.linkedin.com/in/zhouyixiaoxiao/" rel="me">Connect on LinkedIn</a>
+      </div>
+
+      <h2>1. The problem in plain English</h2>
+      <p>A <strong>tokamak</strong> confines plasma hotter than the centre of the Sun inside a doughnut-shaped magnetic cage. A single experiment—called a <strong>shot</strong>—is a multi-second plasma pulse sampled into discrete <strong>time slices</strong>. At every time slice, operators need to know the plasma’s magnetic cross-section: a <strong>65 × 65 grid of poloidal flux ψ</strong> (think of nested elevation contours whose outermost closed contour, pinched at the X-point, defines the plasma boundary), together with two global scalars: <strong>q<sub>95</sub></strong> (edge stability) and <strong>β<sub>N</sub></strong> (normalized plasma-pressure efficiency).</p>
+      <p>Standard reconstruction codes such as <strong>EFIT</strong> compute these equilibria from magnetic sensors lining the vacuum vessel wall. Future fusion reactors face intense neutron exposure that makes in-vessel magnetic diagnostics difficult to maintain. Challenge 1 asks whether we can reconstruct the EFIT target map on <strong>DIII-D</strong> (~7,041 labelled training shots) using <strong>no magnetic sensors</strong>—only external currents (plasma current, 18 shaping coils, central solenoid) and laser-based <strong>Thomson scattering</strong> (electron temperature and density along two laser paths). <a class="demo-link" href="../?view=deck#/2.1">Try interactive inputs &amp; EFIT replay → Slides 2.1–2.4</a></p>
+
+      <h2>2. The paradox: R² = 0.9998 on pixels, yet 73% of points lost</h2>
+      <p>A simple baseline—principal components of ψ paired with a bag of small neural networks—reached a pooled flux-map accuracy of <strong>R²<sub>ψ</sub> = 0.999821</strong>. Visually, the predicted contours were nearly indistinguishable from EFIT truth. Yet the composite score was only <strong>S = 0.991371</strong>.</p>
+      <div class="callout warn">
+        <p><strong>Decomposing the shortfall (1 − S):</strong> The flux map carries 55% of the score weight but caused only <strong>1.1%</strong> of the points lost. <strong>Consistency</strong>—a physical-shape check carrying 20% of the weight—accounted for <strong>73.4%</strong> of all points lost.</p>
+      </div>
+      <p><strong>What is Consistency?</strong> The official scorer takes your predicted 65 × 65 ψ map, extracts <strong>seven derived physical quantities</strong>—magnetic-axis coordinates (<em>R</em><sub>axis</sub>, <em>Z</em><sub>axis</sub>), <strong>elongation</strong> (κ = <em>b</em>/<em>a</em>, vertical height-to-width stretch), upper and lower <strong>triangularity</strong> (δ<sub>top</sub>, δ<sub>bot</sub>, D-shape), plasma <strong>volume</strong> (<em>V</em>), and <strong>internal inductance</strong> (<em>l</em><sub>i</sub>, current peaking)—and compares each against the values extracted from the true map. Because contour extraction and gradients are highly nonlinear in ψ, tiny pixel errors in sensitive directions move these seven physical numbers sharply. <a class="demo-link" href="../?view=deck#/3.1">Inspect the 12× magnification &amp; Sankey breakdown → Slides 3.1–3.3</a></p>
+
+      <h2>3. Two answers to the scorer’s geometry</h2>
+      <h3>Answer 1: put the scorer’s geometry in the loss</h3>
+      <p>Mean squared error treats every direction in pixel space as a circle. The scorer sees a flat ellipse: pushing ψ along one direction barely alters the boundary, while an equal-size pixel error along another jumps elongation κ and destroys the score. By differentiating the scorer’s seven derived quantities using the scorer’s own code, we construct a local quadratic metric <strong>M</strong> so training penalizes every error by what it costs in <em>S</em>.</p>
+      <p>Credit where it is due: both the metric-loss formulation and slow current-history features build on public material shared openly by another participant, <strong>pshishkin</strong>. Measuring gains in units of <code>10⁻⁴</code> of <em>S</em> (the entire top ten finished within 10 units), the metric loss and the richer 789-feature set each contributed more than 10 units on top of the other—about <strong>+30 units combined</strong>. <a class="demo-link" href="../?view=deck#/4.1">Try the interactive d1/d2 ellipse demo → Slides 4.1–4.3</a></p>
+
+      <h3>Answer 2: reconcile the map after the model (at inference)</h3>
+      <p>A predicted flux map implies an elongation and other shape scalars, while dedicated neural heads trained directly on inputs give a second opinion. At inference—using <strong>zero test labels</strong>—a few <strong>damped Gauss–Newton steps</strong> in PCA coefficient space nudge the predicted map until its derived physical quantities agree with the direct heads, using <strong>M</strong> as a prior so adjustments remain cheap in pixel space. This added <strong>+4.2 units</strong> on holdout (<code>+2.8</code> one step, <code>+1.4</code> iterated with prior), with stronger direct heads later adding <code>+0.33</code> units on the public board. <a class="demo-link" href="../?view=deck#/5.2">Watch the 3-step Gauss–Newton convergence → Slide 5.2</a></p>
+
+      <h2>4. Two non-ML data repairs found in the worst shots</h2>
+      <ol>
+        <li><strong>Reversed-current symmetry folding:</strong> 8–9% of DIII-D discharges run with reversed plasma current. Every current input flips sign, whereas EFIT’s stored flux map convention does not (<code>ψ = −sign(I_p)·R·A_φ</code> keeps the magnetic axis at minimum ψ). Of 789 input features, <strong>431 are odd</strong> under full current reversal; multiplying <strong>430</strong> by <code>sign(I_p)</code> and keeping the raw sign as a flag folds two worlds into one. Those 9% of shots carried <strong>60–68% of squared error</strong> on a time-blocked validation fold (shots from another operating period); folding gained <strong>+13.7 units</strong> there and <strong>+2.6 units</strong> on the public board. <a class="demo-link" href="../?view=deck#/6.1">Toggle current reversal &amp; cloud folding → Slides 6.1–6.3</a></li>
+        <li><strong>Older-era plasma-current clock alignment:</strong> On 2,111 of 7,041 training shots from an older acquisition era missed by the shipped fix, the plasma-current clock was offset by 54–291 ms (166 ms on the demo shot). One inputs-only hardware rule—re-anchoring the current record to begin a fixed <strong>8,192 ms</strong> (2¹³ ms) after the magnetics buffer—snapped over two thousand shots into place, adding <strong>+6.8 units</strong> on the time-blocked fold and <strong>+1.1 units</strong> on the board (retrained on top of mirror, disclosed to organisers before Final). <a class="demo-link" href="../?view=deck#/7.1">Watch 2,111 shots snap into alignment → Slides 7.1–7.2</a></li>
+      </ol>
+
+      <h2>5. Disciplined selection &amp; DIII-D final result</h2>
+      <p>Every candidate change faced a pre-written gate: at least <code>+0.5</code> units on a random fold, a paired shot-level bootstrap confidence lower bound above zero, and a veto on the time-blocked fold (shots from another operating period had to improve too). Eleven accepted changes—ending with boundary-contour fine-tuning—lifted the entry to a blind Final score of <strong>0.997253</strong> (2nd place, <strong>77 millionths</strong> behind 1st; final flux-map <code>R²_ψ = 0.99996</code>). Several plausible ideas—a shot-level transformer, a recurrent model, an exact inductance loss whose uncertainty lower bound crossed zero, and extra ensemble members—were rejected by the gate. <a class="demo-link" href="../?view=deck#/8.2">Explore all 11 accepted &amp; rejected experiments → Slides 8.1–8.4</a></p>
+
+      <h2>6. Challenge 2: Zero-shot physics on MAST</h2>
+      <p>Challenge 2 transfers the task zero-shot to <strong>MAST</strong>, a UKAEA spherical tokamak (a tighter, cored-apple geometry) with <strong>zero MAST training labels</strong>—only public machine geometry and each submission’s public board score. Because coil sets and aspect ratio change completely, we solved EFIT’s free-boundary Grad–Shafranov force-balance equation directly with MAST’s coils, constrained by Thomson scattering (rapid parallel heat conduction makes equal-temperature contours strong candidates for flux surfaces alongside equilibrium geometry).</p>
+      <p>The largest jump fixed an agent convention bug: counting all <strong>656</strong> solenoid conductor rows as turns instead of the literature’s <strong>328 effective turns</strong> (factor 1/2), lifting flux-map R² from <strong>0.63 to 0.95</strong>. Subsequent refinements reached <strong>S = 0.761</strong> and <strong>13th place</strong> on the cross-machine ratio (<strong>G = 0.763</strong>). Although the flux map reached <strong>R² = 0.981</strong>, Consistency (<code>0.350</code>) and scalars (<code>0.450</code>) still drove <strong>89% of points lost</strong>: EFIT labels include currents induced in the conducting vacuum vessel wall, which were absent from the inputs and unmodelled in the solver, while Thomson data weakly constrain the internal current profile. <a class="demo-link" href="../?view=deck#/9.1">Explore the MAST physics solver &amp; shortfall → Slides 9.1–9.4</a></p>
+
+      <h2>7. How one student built it with AI agents</h2>
+      <table>
+        <thead><tr><th>Pattern</th><th>What it did</th><th>Observed impact</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Parallel fan-out</strong></td><td>Lead agent split a research question into variants; worker agents ran independent jobs on Isambard-AI; the human chose from one summary table.</td><td class="num">4 variants overnight → 1 kept</td></tr>
+          <tr><td><strong>Cross-family adversary</strong></td><td>A model from a separate family tried to break each plan before implementation.</td><td class="num">Caught 1 loss bug + 3 MAST physics errors</td></tr>
+          <tr><td><strong>Independent compliance gate</strong></td><td>A separate auditing agent started from “non-compliant until proven otherwise” on every candidate submission.</td><td class="num">35 audits · ≥7 blocked or changed</td></tr>
+          <tr><td><strong>Resilient state &amp; forensics</strong></td><td>Agents also made real mistakes (amps vs kiloamps, MAST scored with DIII-D config, solenoid turns) and sessions died 4× in 2 days.</td><td class="num">Saved by written handoff files + persistent cluster jobs</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <p><strong>Division of labour:</strong> Agents wrote and reviewed code, ran cluster experiments, audited rules, and surfaced the reversed-shot and clock anomalies. The human set the goals, wrote the rules of evidence, and decided every submission and disclosure. Rebuilding the scored pair takes ~5.5 GPU-hours on Isambard-AI, and the organisers reproduced the entry from scratch.</p>
+      </div>
+
+      <h2>8. Four takeaways</h2>
+      <ol>
+        <li><strong>Decompose the metric before you model.</strong></li>
+        <li><strong>Put the scorer in the loss, and again after the model.</strong></li>
+        <li><strong>Fix the data before the network.</strong></li>
+        <li><strong>Agents multiply throughput; the rules of evidence stay yours.</strong></li>
+      </ol>
+
+      <footer>
+        <span>© 2026 <a href="https://zhouyixiaoxiao.com" rel="me">Xiaoxiao Zhouyi</a> · University of Bristol · Code under MIT</span>
+        <span>
+          <a href="../">Interactive Deck</a> ·
+          <a href="https://zhouyixiaoxiao.com" rel="me">Personal Site</a> ·
+          <a href="https://www.linkedin.com/in/zhouyixiaoxiao/" rel="me">LinkedIn</a> ·
+          <a href="https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026">GitHub</a>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>
