@@ -1,0 +1,20 @@
+# Pixel-perfect was not enough · full machine-readable guide
+
+> The NeurIPS 2026 Fusion Equilibrium Challenge workshop talk documents entry `xiaoxiao5503`, which placed second in Challenge 1.
+
+## Scope
+
+The live presentation describes score-aware flux-map modelling on DIII-D, a physics inverse for MAST, and the practical workflow behind the submission. It was presented as an invited talk in Atlanta on 12 December 2026.
+
+## Sources
+
+- Interactive talk: https://fusion.zhouyixiaoxiao.com/
+- Written article: https://fusion.zhouyixiaoxiao.com/read/
+- Data provenance and derived files: https://fusion.zhouyixiaoxiao.com/DATA.md
+- Reproduction code: https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026
+- Author homepage: https://zhouyixiaoxiao.com/
+- Author GitHub: https://github.com/zhouyi-xiaoxiao
+
+## Citation
+
+Use the repository CITATION.cff and cite the reproduction package when referring to the code or entry.

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Pixel-perfect was not enough: Fusion Equilibrium Challenge 2026 talk"
+message: "If you use this talk or its accompanying public materials, please cite this repository."
+type: software
+authors:
+  - family-names: Zhouyi
+    given-names: Xiaoxiao
+    affiliation: University of Bristol
+    website: https://zhouyixiaoxiao.com/
+repository-code: https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026
+url: https://fusion.zhouyixiaoxiao.com/
+license: MIT
+keywords:
+  - neurips-2026
+  - fusion-equilibrium
+  - tokamak
+  - diii-d
+  - mast
+  - plasma-physics
+  - scientific-ml
+abstract: "Interactive invited talk on the xiaoxiao5503 entry in the NeurIPS 2026 Fusion Equilibrium Challenge, covering DIII-D flux-map modelling and MAST inverse modelling."
