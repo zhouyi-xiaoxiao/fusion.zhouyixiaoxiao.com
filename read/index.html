@@ -13,19 +13,23 @@
     <meta property="og:description" content="Score-aware tokamak flux-map regression on DIII-D, physics-based zero-shot MAST reconstruction, and human-governed multi-agent workflows." />
     <meta property="og:url" content="https://fusion.zhouyixiaoxiao.com/read/" />
     <meta property="og:image" content="https://fusion.zhouyixiaoxiao.com/og.jpg" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Pixel-perfect was not enough: Score-aware flux-map regression, and what one student built with AI agents","url":"https://fusion.zhouyixiaoxiao.com/read/","datePublished":"2026-12-12","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://zhouyixiaoxiao.com/#me","name":"Xiaoxiao Zhouyi","url":"https://zhouyixiaoxiao.com","affiliation":{"@type":"CollegeOrUniversity","name":"University of Bristol"},"sameAs":["https://www.linkedin.com/in/zhouyixiaoxiao/","https://github.com/zhouyi-xiaoxiao"]},"isPartOf":{"@type":"WebSite","name":"Xiaoxiao Zhouyi","url":"https://zhouyixiaoxiao.com"},"codeRepository":"https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026"}</script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pixel-perfect was not enough — Written Companion" />
+    <meta name="twitter:description" content="NeurIPS 2026 Fusion Equilibrium Challenge, 2nd in Challenge 1 with score 0.997253, and 13th in Challenge 2." />
+    <meta name="twitter:image" content="https://fusion.zhouyixiaoxiao.com/og.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Pixel-perfect was not enough: Score-aware flux-map modelling, and what one student built with AI agents","url":"https://fusion.zhouyixiaoxiao.com/read/","datePublished":"2026-12-12","inLanguage":"en-GB","author":{"@type":"Person","@id":"https://zhouyixiaoxiao.com/#person","name":"Xiaoxiao Zhouyi","url":"https://zhouyixiaoxiao.com","affiliation":{"@type":"CollegeOrUniversity","name":"University of Bristol"},"sameAs":["https://www.linkedin.com/in/zhouyixiaoxiao/","https://github.com/zhouyi-xiaoxiao"]},"isPartOf":{"@type":"WebSite","name":"Xiaoxiao Zhouyi","url":"https://zhouyixiaoxiao.com"},"codeRepository":"https://github.com/zhouyi-xiaoxiao/fusion-equilibrium-challenge-2026"}</script>
     <style>
       :root {
-        --bg: #06070c;
-        --bg2: #0e111b;
-        --ink: #f3f1ea;
-        --ink2: #c9c6bd;
-        --ink3: #8f8c84;
-        --line: rgba(255, 255, 255, 0.14);
-        --flux: #83e0f5;
-        --plasma: #ee71c0;
-        --coil: #f3b973;
-        --good: #a3f6ae;
+        --bg: #F7F5F0;
+        --bg2: #EFEBE4;
+        --ink: #15130F;
+        --ink2: #4F4A42;
+        --ink3: #716A60;
+        --line: rgba(21, 19, 15, 0.16);
+        --flux: #6B5B3E;
+        --plasma: #B8321B;
+        --coil: #9A5B2F;
+        --good: #2F6B4F;
       }
       @media (prefers-color-scheme: light) {
         :root {
@@ -234,7 +238,7 @@
       <h2>4. Twist 2: two unstated conventions hiding in the data (neither is ML)</h2>
       <ol>
         <li><strong>Unstated convention 1 — the sign (reversed-current symmetry):</strong> 8–9% of DIII-D discharges run with reversed plasma current. Every current input flips sign, whereas EFIT’s stored flux map convention does not (<code>ψ = −sign(I_p)·R·A_φ</code> keeps the magnetic axis at minimum ψ). A parity test across all 789 input features found <strong>431 odd features</strong>; multiplying <strong>430</strong> by <code>sign(I_p)</code> and keeping the raw sign as a flag folded two worlds into one. Those 9% of shots carried <strong>60–68% of squared error</strong> on a time-blocked validation fold (shots from another operating period); folding gained <strong>+13.7 units</strong> there and <strong>+2.6 units</strong> on the public board. <a class="demo-link" href="../?view=deck#/6.1">Toggle current reversal &amp; cloud folding → Slides 6.1–6.3</a></li>
-        <li><strong>Unstated convention 2 — the clock (older-era acquisition timing):</strong> On 2,111 of 7,041 training shots from an older acquisition era missed by the shipped fix, the plasma-current clock ran 54–291 ms late (166 ms on the demo shot). One inputs-only hardware rule—anchoring the current buffer to begin a fixed <strong>8,192 ms</strong> (2¹³ ms) after the magnetics buffer—snapped over two thousand shots into place, adding <strong>+6.8 units</strong> on the time-blocked fold and <strong>+1.1 units</strong> on the board (heads retrained on top of the sign fold, disclosed to organisers before Final). <a class="demo-link" href="../?view=deck#/7.1">Watch 2,111 shots snap into alignment → Slides 7.1–7.2</a></li>
+        <li><strong>Unstated convention 2 — the clock (older-era acquisition timing):</strong> On 2,111 of 7,041 training shots from an older acquisition era missed by the shipped fix, the plasma-current clock ran 54–291 ms late (166 ms on the demo shot). One inputs-only hardware rule—anchoring the current buffer to begin a fixed <strong>8,192 ms</strong> (2¹³ ms) after the magnetics buffer—snapped over two thousand shots into place, adding <strong>+6.8 units</strong> on the time-blocked fold and <strong>+1.1 units</strong> on the board (heads retrained on top of the sign fold, reported with the Final submission). <a class="demo-link" href="../?view=deck#/7.1">Watch 2,111 shots snap into alignment → Slides 7.1–7.2</a></li>
       </ol>
 
       <h2>5. The verdict: pre-written rules of evidence &amp; DIII-D Final</h2>
@@ -245,18 +249,18 @@
       <p><strong>Unstated convention 3 — the turns:</strong> The single largest gain came, once again, from a convention. Our agents counted all <strong>656</strong> solenoid rows in the machine file as turns instead of the literature’s <strong>328 effective turns</strong> (factor 1/2). Switching to 1/2 lifted flux-map R² from <strong>0.63 to 0.95</strong>. Further refinements reached <strong>S = 0.761</strong> and <strong>13th place</strong> on the cross-machine ratio (<strong>G = 0.763</strong>). And then the DIII-D paradox echoed louder: even with map <strong>R² = 0.981</strong>, Consistency (<code>0.350</code>) and scalars (<code>0.450</code>) drove <strong>89% of points lost</strong>. EFIT labels include currents induced in the conducting vacuum vessel wall—unobserved in inputs and missing from the static solver—while Thomson data weakly constrain the current profile. Zero-shot breaks right where physics is unobserved. <a class="demo-link" href="../?view=deck#/9.1">Explore the MAST physics solver &amp; shortfall → Slides 9.1–9.4</a></p>
 
       <h2>7. Working with AI agents: never let the builder grade its own homework</h2>
-      <p>How did one PhD student run all of this from August to October? Not by asking a single chatbot for an answer—by organising a small research team of agents through <strong>Claude Code</strong> on <strong>Isambard-AI</strong>, bound by strict separation between building, attacking, and auditing:</p>
+      <p>How did one student run all of this? By organising a small research team of agents with a strict separation between building, attacking, and auditing:</p>
       <table>
         <thead><tr><th>Pattern</th><th>How human &amp; agents collaborated</th><th>Observed impact</th></tr></thead>
         <tbody>
-          <tr><td><strong>Overnight fan-out</strong></td><td>The human framed a sharp diagnostic question; the lead agent fanned out worker jobs on Isambard-AI overnight; the human woke up to <em>one clean comparison table</em> (never a pile of chat logs).</td><td class="num">Round 1: 4 variants (U-Net regressed, 5-seed bag jumped to 0.983) → 1 kept</td></tr>
-          <tr><td><strong>Cross-family adversary</strong></td><td>Before writing code or burning GPUs, an OpenAI model from a separate family tried to break each plan.</td><td class="num">Caught 1 loss bug + 3 MAST physics errors upfront</td></tr>
-          <tr><td><strong>Independent compliance gate</strong></td><td>“Never let the builder grade its own homework.” A separate auditing agent treated every candidate as <em>guilty until proven compliant</em> against competition rules.</td><td class="num">35 audits · ≥7 blocked or changed (incl. withdrawing a board-fitted constant)</td></tr>
-          <tr><td><strong>Same trap in the tools</strong></td><td>Agents tripped on the exact same failure mode—unstated conventions (kiloamps read as amps, MAST scored with DIII-D config, 656 vs 328 turns)—and sessions died 4× in 2 days.</td><td class="num">Saved by boring written handoff files + persistent cluster jobs</td></tr>
+          <tr><td><strong>Overnight fan-out</strong></td><td>The human framed a sharp diagnostic question; the lead agent returned <em>one clean comparison table</em> (never a pile of chat logs).</td><td class="num">Round 1: 4 variants (U-Net fell behind, 5-seed bag jumped to 0.983) → 1 kept</td></tr>
+          <tr><td><strong>Cross-family adversary</strong></td><td>Before implementation, an independent reviewer tried to break each plan.</td><td class="num">Caught 1 loss bug + 3 MAST physics errors upfront</td></tr>
+          <tr><td><strong>Independent compliance gate</strong></td><td>“Never let the builder grade its own homework.” A separate auditing agent treated every candidate as <em>guilty until proven compliant</em> against the challenge rules.</td><td class="num">35 audits · ≥7 blocked or changed (incl. withdrawing a board-fitted constant)</td></tr>
+          <tr><td><strong>Same trap in the tools</strong></td><td>The team tripped on the same failure mode—unstated conventions (kiloamps read as amps, MAST scored with DIII-D configuration, 656 vs 328 turns)—and several iterations had to be discarded.</td><td class="num">Saved by boring written handoff files and a clean comparison table</td></tr>
         </tbody>
       </table>
       <div class="callout">
-        <p><strong>Who decides truth:</strong> Agents wrote code, ran cluster jobs, audited rules, and dug into our worst shots to surface the reversed-shot and clock anomalies. The human framed the questions, wrote the pre-registered statistical gates, inspected failures, and chose every submission and disclosure. Rebuilding the scored pair takes ~5.5 GPU-hours on Isambard-AI—and the organisers reproduced it from scratch.</p>
+        <p><strong>Who decides truth:</strong> Agents implemented experiments, audited the rules, and examined the worst shots to surface the reversed-shot and clock anomalies. The human framed the questions, set the statistical gates before each test, inspected failures, and chose every submission and disclosure.</p>
       </div>
 
       <h2>8. What I’d tell you over coffee</h2>
